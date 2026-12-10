@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-180305-1C29-Inertia-kernel-and-rank-of-a-singular-signed-rank-one-downdate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a real symmetric matrix $B$ let $\\operatorname{In}(B)=(n_+(B),n_-(B),n_0(B))$ count its positive, negative and zero eigenvalues with multiplicity. Let $A\\in\\mathbb R^{n\\times n}$ be symmetric (possibly singular) and $x\\in\\mathbb R^n$ with $\\Delta=x^TAx\\ne0$. Put $w=Ax$ and $M=A-ww^T/\\Delta$. If $\\Delta>0$ then $\\operatorname{In}(M)=(n_+(A)-1,n_-(A),n_0(A)+1)$; if $\\Delta<0$ then $\\operatorname{In}(M)=(n_+(A),n_-(A)-1,n_0(A)+1)$. Moreover $\\ker M=\\ker A\\oplus\\operatorname{span}\\{x\\}$ (the sum is direct) and $\\operatorname{rank}M=\\operatorname{rank}A-1$.",
+          "title": "Inertia, kernel and rank of a singular signed rank-one downdate",
+          "value": "The question (MathOverflow 513954) asks how the inertia of a possibly singular matrix changes under the structured signed downdate $D-(Dx)(Dx)^T/\\Delta$. For singular $A$ the usual inverse-based arguments are unavailable, so a direct statement is needed; it underlies the positive-semidefinite classification and the continuous-family theorem.\n\nThe proof uses a congruence adapted to the hyperplane decomposition determined by $x$, which block-diagonalizes $M$ into a part congruent to the rest of $A$ and a zero block. Sylvester's law of inertia, including degenerate forms, then gives the inertia; the kernel and rank statements follow by rank-nullity. No inverse of $A$ is used."
+        },
+        "zh": {
+          "statement": "对实对称矩阵 $B$,记 $\\operatorname{In}(B)=(n_+(B),n_-(B),n_0(B))$ 为其正、负、零特征值的个数(计重数)。设 $A\\in\\mathbb R^{n\\times n}$ 为实对称矩阵(可奇异),$x\\in\\mathbb R^n$ 满足 $\\Delta=x^TAx\\ne0$。令 $w=Ax$,$M=A-ww^T/\\Delta$。若 $\\Delta>0$,则 $\\operatorname{In}(M)=(n_+(A)-1,n_-(A),n_0(A)+1)$;若 $\\Delta<0$,则 $\\operatorname{In}(M)=(n_+(A),n_-(A)-1,n_0(A)+1)$。此外 $\\ker M=\\ker A\\oplus\\operatorname{span}\\{x\\}$(直和),且 $\\operatorname{rank}M=\\operatorname{rank}A-1$。",
+          "title": "奇异符号秩一降阶的惯性、核与秩",
+          "value": "MathOverflow 513954 询问(可能奇异的)矩阵在结构化符号降阶 $D-(Dx)(Dx)^T/\\Delta$ 下惯性如何变化。对奇异的 $A$,基于逆矩阵的论证不可用,因此需要直接的陈述;该结果是半正定刻画与连续族定理的基础。\n\n证明利用由 $x$ 决定的超平面分解所对应的合同变换,把 $M$ 分块对角化为与 $A$ 其余部分合同的部分和一个零块。再由 Sylvester 惯性定律(含退化型)得到惯性,核与秩的结论由秩—零度定理得出。证明中不使用 $A$ 的逆。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 3995..4404 sha256 30a3231abbfe2bb980623f01340a91ba39ae23b8a662d8b179870b1cae3002fe; quote_2: bytes 3334..3444 sha256 40125b6e1e56d1800dc0be123fe3a5911768c6148803367f36e5bf31b0dbf0c9",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23920597\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23920598\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 17687, \"sha256\": \"54c90cb282486ee24e36c65945340c9b2f181b483878cf1152044205d858ff24\", \"url\": \"/api/v1/collected-papers/mathoverflow-513954-singular-diagonal-downdate-inertia/files/source?version=2\"}, \"work\": \"mathoverflow-513954-singular-diagonal-downdate-inertia\"}",
+        "revision": "8040c3ae531a32e91b33bd98439b2585b30d79f0",
+        "sha256": "f624edf07c8c2f638d364abe412a40e886dd610330688ba41a2152b71d7dac56"
+      },
+      "state": "preparing",
+      "target_digest": "cfad97c75c55648924275b7539b95e8181c8474abf27d23d8913817c6adeb86d"
+    }
+  }
 }
