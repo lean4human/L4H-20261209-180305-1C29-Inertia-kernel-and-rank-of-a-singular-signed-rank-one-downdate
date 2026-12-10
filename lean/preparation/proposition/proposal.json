@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real symmetric matrix $B$ let $\\operatorname{In}(B)=(n_+(B),n_-(B),n_0(B))$ count its positive, negative and zero eigenvalues with multiplicity. Let $A\\in\\mathbb R^{n\\times n}$ be symmetric (possibly singular) and $x\\in\\mathbb R^n$ with $\\Delta=x^TAx\\ne0$. Put $w=Ax$ and $M=A-ww^T/\\Delta$. If $\\Delta>0$ then $\\operatorname{In}(M)=(n_+(A)-1,n_-(A),n_0(A)+1)$; if $\\Delta<0$ then $\\operatorname{In}(M)=(n_+(A),n_-(A)-1,n_0(A)+1)$. Moreover $\\ker M=\\ker A\\oplus\\operatorname{span}\\{x\\}$ (the sum is direct) and $\\operatorname{rank}M=\\operatorname{rank}A-1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Inertia counts (note.tex: \"For a real symmetric matrix $B$, write $\\In(B)=(n_+(B),n_-(B),n_0(B))$\n-- for the positive, negative and zero eigenvalue counts, including multiplicity\").\n-- Eigenvalues of a real symmetric (= Hermitian over ℝ) matrix, counted with multiplicity.\nnoncomputable def inertiaPos {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) : ℕ :=\n  if h : B.IsHermitian then (Finset.univ.filter fun i => 0 < h.eigenvalues i).card else 0\n\nnoncomputable def inertiaNeg {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) : ℕ :=\n  if h : B.IsHermitian then (Finset.univ.filter fun i => h.eigenvalues i < 0).card else 0\n\nnoncomputable def inertiaZero {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) : ℕ :=\n  if h : B.IsHermitian then (Finset.univ.filter fun i => h.eigenvalues i = 0).card else 0\n\n-- Theorem 1 (thm:matrix): Δ = xᵀAx, w = Ax, M = A - w wᵀ/Δ.\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ),\n    A.IsSymm →\n    dotProduct x (A.mulVec x) ≠ 0 →\n    let Δ : ℝ := dotProduct x (A.mulVec x)\n    let w : Fin n → ℝ := A.mulVec x\n    let M : Matrix (Fin n) (Fin n) ℝ := A - (1 / Δ) • Matrix.vecMulVec w w\n    ((0 < Δ →\n        inertiaPos M + 1 = inertiaPos A ∧ inertiaNeg M = inertiaNeg A ∧\n          inertiaZero M = inertiaZero A + 1) ∧\n      (Δ < 0 →\n        inertiaPos M = inertiaPos A ∧ inertiaNeg M + 1 = inertiaNeg A ∧\n          inertiaZero M = inertiaZero A + 1)) ∧\n    LinearMap.ker (Matrix.toLin' M) = LinearMap.ker (Matrix.toLin' A) ⊔ (ℝ ∙ x) ∧\n    Disjoint (LinearMap.ker (Matrix.toLin' A)) (ℝ ∙ x) ∧\n    M.rank + 1 = A.rank\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8040c3ae531a32e91b33bd98439b2585b30d79f0",
+  "reading": {
+    "en": {
+      "contribution": "The proof uses a congruence adapted to the hyperplane decomposition determined by $x$, which block-diagonalizes $M$ into a part congruent to the rest of $A$ and a zero block. Sylvester's law of inertia, including degenerate forms, then gives the inertia; the kernel and rank statements follow by rank-nullity. No inverse of $A$ is used.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang with a self-contained argument completing Lucid's proposed hyperplane argument. The inertia formula was previously proved by user1551 (Math.SE answer 5146353).",
+      "motivation": "The question (MathOverflow 513954) asks how the inertia of a possibly singular matrix changes under the structured signed downdate $D-(Dx)(Dx)^T/\\Delta$. For singular $A$ the usual inverse-based arguments are unavailable, so a direct statement is needed; it underlies the positive-semidefinite classification and the continuous-family theorem.",
+      "statement": "For a real symmetric matrix $B$ let $\\operatorname{In}(B)=(n_+(B),n_-(B),n_0(B))$ count its positive, negative and zero eigenvalues with multiplicity. Let $A\\in\\mathbb R^{n\\times n}$ be symmetric (possibly singular) and $x\\in\\mathbb R^n$ with $\\Delta=x^TAx\\ne0$. Put $w=Ax$ and $M=A-ww^T/\\Delta$. If $\\Delta>0$ then $\\operatorname{In}(M)=(n_+(A)-1,n_-(A),n_0(A)+1)$; if $\\Delta<0$ then $\\operatorname{In}(M)=(n_+(A),n_-(A)-1,n_0(A)+1)$. Moreover $\\ker M=\\ker A\\oplus\\operatorname{span}\\{x\\}$ (the sum is direct) and $\\operatorname{rank}M=\\operatorname{rank}A-1$.",
+      "title": "Inertia, kernel and rank of a singular signed rank-one downdate"
+    },
+    "zh": {
+      "contribution": "证明利用由 $x$ 决定的超平面分解所对应的合同变换,把 $M$ 分块对角化为与 $A$ 其余部分合同的部分和一个零块。再由 Sylvester 惯性定律(含退化型)得到惯性,核与秩的结论由秩—零度定理得出。证明中不使用 $A$ 的逆。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 给出自洽证明,完成了 Lucid 提出的超平面论证。惯性公式此前已由 user1551 证明(Math.SE 回答 5146353)。",
+      "motivation": "MathOverflow 513954 询问(可能奇异的)矩阵在结构化符号降阶 $D-(Dx)(Dx)^T/\\Delta$ 下惯性如何变化。对奇异的 $A$,基于逆矩阵的论证不可用,因此需要直接的陈述;该结果是半正定刻画与连续族定理的基础。",
+      "statement": "对实对称矩阵 $B$,记 $\\operatorname{In}(B)=(n_+(B),n_-(B),n_0(B))$ 为其正、负、零特征值的个数(计重数)。设 $A\\in\\mathbb R^{n\\times n}$ 为实对称矩阵(可奇异),$x\\in\\mathbb R^n$ 满足 $\\Delta=x^TAx\\ne0$。令 $w=Ax$,$M=A-ww^T/\\Delta$。若 $\\Delta>0$,则 $\\operatorname{In}(M)=(n_+(A)-1,n_-(A),n_0(A)+1)$;若 $\\Delta<0$,则 $\\operatorname{In}(M)=(n_+(A),n_-(A)-1,n_0(A)+1)$。此外 $\\ker M=\\ker A\\oplus\\operatorname{span}\\{x\\}$(直和),且 $\\operatorname{rank}M=\\operatorname{rank}A-1$。",
+      "title": "奇异符号秩一降阶的惯性、核与秩"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180305-1C29-Inertia-kernel-and-rank-of-a-singular-signed-rank-one-downdate",
+  "review_scope": {
+    "boundary_cases": "$\\Delta=0$ excluded. Singular $A$ is explicitly included (no inverse of $A$ is used). $n\\ge1$ is forced by $\\Delta\\ne0$. The formula implies $n_+(A)\\ge1$ (resp. $n_-(A)\\ge1$); it is stated additively to avoid truncated subtraction.",
+    "correspondence": {
+      "conclusion": "If $\\Delta>0$: $\\operatorname{In}(M)=(n_+(A)-1,n_-(A),n_0(A)+1)$. If $\\Delta<0$: $\\operatorname{In}(M)=(n_+(A),n_-(A)-1,n_0(A)+1)$. Moreover $\\ker M=\\ker A\\oplus\\operatorname{span}\\{x\\}$ (sum with trivial intersection) and $\\operatorname{rank}M=\\operatorname{rank}A-1$.",
+      "correspondence": "The Lean statement quantifies over all n, A with `A.IsSymm`, and x with `dotProduct x (A.mulVec x) ≠ 0`, and sets M = A - (1/Δ) • vecMulVec w w with w = A.mulVec x, exactly the source's M = A - ww^T/Δ. The inertia counts are eigenvalue counts with multiplicity of the Hermitian (= symmetric over ℝ) matrix, and since A and M are both symmetric the `dite` default branch is never used. The '-1' formulas are stated additively (`inertiaPos M + 1 = inertiaPos A`), which avoids truncated ℕ subtraction and is equivalent because the source formula forces the index to be ≥ 1. The kernel direct sum is written as sup plus `Disjoint`, and the rank identity is `M.rank + 1 = A.rank`. Both are exactly the source's conclusions, and the source example diag(-2,0,3), e1 shows the hypotheses can be satisfied.",
+      "definitions": "For a real symmetric matrix $B$, $\\operatorname{In}(B)=(n_+(B),n_-(B),n_0(B))$ are the numbers of positive, negative and zero eigenvalues counted with multiplicity. $\\Delta=x^TAx$, $w=Ax$, $M=A-ww^T/\\Delta$. $\\ker$ is the null space of the matrix acting on $\\mathbb R^n$, $\\operatorname{rank}$ the usual matrix rank.",
+      "hypotheses": "$A$ real symmetric (possibly singular); $\\Delta=x^TAx\\ne0$.",
+      "reviewer": "site-review-_elnYv4VKLzOErYF453Eh0tcK5oIsm1zCcibG0tTWx4",
+      "scope": "Original curated target direct-5b29b5d7896ca6c2d4ca64df / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For a real symmetric matrix $B$ let $\\operatorname{In}(B)=(n_+(B),n_-(B),n_0(B))$ count its positive, negative and zero eigenvalues with multiplicity. Let $A\\in\\mathbb R^{n\\times n}$ be symmetric (possibly singular) and $x\\in\\mathbb R^n$ with $\\Delta=x^TAx\\ne0$. Put $w=Ax$ and $M=A-ww^T/\\Delta$. If $\\Delta>0$ then $\\operatorname{In}(M)=(n_+(A)-1,n_-(A),n_0(A)+1)$; if $\\Delta<0$ then $\\operatorname{In}(M)=(n_+(A),n_-(A)-1,n_0(A)+1)$. Moreover $\\ker M=\\ker A\\oplus\\operatorname{span}\\{x\\}$ (the sum is direct) and $\\operatorname{rank}M=\\operatorname{rank}A-1$."
+    },
+    "dependencies": "Sylvester's law of inertia (congruence invariance of inertia, including degenerate forms); direct-sum additivity of inertia; rank-nullity.",
+    "domains": "$n\\in\\mathbb N$; $A\\in\\mathbb R^{n\\times n}$; $x\\in\\mathbb R^n$.",
+    "nonvacuity": "Source example: $D=\\operatorname{diag}(-2,0,3)$, $x=(1,0,0)^T$ gives $\\Delta=-2$ and $M=\\operatorname{diag}(0,0,3)$.",
+    "preparer": "site-publication-8040c3ae531a32e91b33bd98439b2585b30d79f0",
+    "reviewer": "site-review-_elnYv4VKLzOErYF453Eh0tcK5oIsm1zCcibG0tTWx4",
+    "source_sha256": "f624edf07c8c2f638d364abe412a40e886dd610330688ba41a2152b71d7dac56",
+    "target_digest": "cfad97c75c55648924275b7539b95e8181c8474abf27d23d8913817c6adeb86d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 3995..4404 sha256 30a3231abbfe2bb980623f01340a91ba39ae23b8a662d8b179870b1cae3002fe; quote_2: bytes 3334..3444 sha256 40125b6e1e56d1800dc0be123fe3a5911768c6148803367f36e5bf31b0dbf0c9",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23920597\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23920598\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 17687, \"sha256\": \"54c90cb282486ee24e36c65945340c9b2f181b483878cf1152044205d858ff24\", \"url\": \"/api/v1/collected-papers/mathoverflow-513954-singular-diagonal-downdate-inertia/files/source?version=2\"}, \"work\": \"mathoverflow-513954-singular-diagonal-downdate-inertia\"}",
+    "revision": "8040c3ae531a32e91b33bd98439b2585b30d79f0",
+    "sha256": "f624edf07c8c2f638d364abe412a40e886dd610330688ba41a2152b71d7dac56"
+  },
+  "source_digest": "f624edf07c8c2f638d364abe412a40e886dd610330688ba41a2152b71d7dac56",
+  "sources": {
+    "README.md": {
+      "sha256": "f624edf07c8c2f638d364abe412a40e886dd610330688ba41a2152b71d7dac56"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Inertia counts (note.tex: \"For a real symmetric matrix $B$, write $\\In(B)=(n_+(B),n_-(B),n_0(B))$\n-- for the positive, negative and zero eigenvalue counts, including multiplicity\").\n-- Eigenvalues of a real symmetric (= Hermitian over ℝ) matrix, counted with multiplicity.\nnoncomputable def inertiaPos {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) : ℕ :=\n  if h : B.IsHermitian then (Finset.univ.filter fun i => 0 < h.eigenvalues i).card else 0\n\nnoncomputable def inertiaNeg {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) : ℕ :=\n  if h : B.IsHermitian then (Finset.univ.filter fun i => h.eigenvalues i < 0).card else 0\n\nnoncomputable def inertiaZero {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) : ℕ :=\n  if h : B.IsHermitian then (Finset.univ.filter fun i => h.eigenvalues i = 0).card else 0\n\n-- Theorem 1 (thm:matrix): Δ = xᵀAx, w = Ax, M = A - w wᵀ/Δ.\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ),\n    A.IsSymm →\n    dotProduct x (A.mulVec x) ≠ 0 →\n    let Δ : ℝ := dotProduct x (A.mulVec x)\n    let w : Fin n → ℝ := A.mulVec x\n    let M : Matrix (Fin n) (Fin n) ℝ := A - (1 / Δ) • Matrix.vecMulVec w w\n    ((0 < Δ →\n        inertiaPos M + 1 = inertiaPos A ∧ inertiaNeg M = inertiaNeg A ∧\n          inertiaZero M = inertiaZero A + 1) ∧\n      (Δ < 0 →\n        inertiaPos M = inertiaPos A ∧ inertiaNeg M + 1 = inertiaNeg A ∧\n          inertiaZero M = inertiaZero A + 1)) ∧\n    LinearMap.ker (Matrix.toLin' M) = LinearMap.ker (Matrix.toLin' A) ⊔ (ℝ ∙ x) ∧\n    Disjoint (LinearMap.ker (Matrix.toLin' A)) (ℝ ∙ x) ∧\n    M.rank + 1 = A.rank\n",
+    "state": "preparing",
+    "target_digest": "cfad97c75c55648924275b7539b95e8181c8474abf27d23d8913817c6adeb86d"
+  },
+  "target_id": "proposition"
+}
