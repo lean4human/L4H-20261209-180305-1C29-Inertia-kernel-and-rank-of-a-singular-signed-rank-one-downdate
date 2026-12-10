@@ -24,6 +24,30 @@
           "value": "MathOverflow 513954 询问(可能奇异的)矩阵在结构化符号降阶 $D-(Dx)(Dx)^T/\\Delta$ 下惯性如何变化。对奇异的 $A$,基于逆矩阵的论证不可用,因此需要直接的陈述;该结果是半正定刻画与连续族定理的基础。\n\n证明利用由 $x$ 决定的超平面分解所对应的合同变换,把 $M$ 分块对角化为与 $A$ 其余部分合同的部分和一个零块。再由 Sylvester 惯性定律(含退化型)得到惯性,核与秩的结论由秩—零度定理得出。证明中不使用 $A$ 的逆。"
         }
       },
+      "review": {
+        "boundary_cases": "$\\Delta=0$ excluded. Singular $A$ is explicitly included (no inverse of $A$ is used). $n\\ge1$ is forced by $\\Delta\\ne0$. The formula implies $n_+(A)\\ge1$ (resp. $n_-(A)\\ge1$); it is stated additively to avoid truncated subtraction.",
+        "correspondence": {
+          "conclusion": "If $\\Delta>0$: $\\operatorname{In}(M)=(n_+(A)-1,n_-(A),n_0(A)+1)$. If $\\Delta<0$: $\\operatorname{In}(M)=(n_+(A),n_-(A)-1,n_0(A)+1)$. Moreover $\\ker M=\\ker A\\oplus\\operatorname{span}\\{x\\}$ (sum with trivial intersection) and $\\operatorname{rank}M=\\operatorname{rank}A-1$.",
+          "correspondence": "The Lean statement quantifies over all n, A with `A.IsSymm`, and x with `dotProduct x (A.mulVec x) ≠ 0`, and sets M = A - (1/Δ) • vecMulVec w w with w = A.mulVec x, exactly the source's M = A - ww^T/Δ. The inertia counts are eigenvalue counts with multiplicity of the Hermitian (= symmetric over ℝ) matrix, and since A and M are both symmetric the `dite` default branch is never used. The '-1' formulas are stated additively (`inertiaPos M + 1 = inertiaPos A`), which avoids truncated ℕ subtraction and is equivalent because the source formula forces the index to be ≥ 1. The kernel direct sum is written as sup plus `Disjoint`, and the rank identity is `M.rank + 1 = A.rank`. Both are exactly the source's conclusions, and the source example diag(-2,0,3), e1 shows the hypotheses can be satisfied.",
+          "definitions": "For a real symmetric matrix $B$, $\\operatorname{In}(B)=(n_+(B),n_-(B),n_0(B))$ are the numbers of positive, negative and zero eigenvalues counted with multiplicity. $\\Delta=x^TAx$, $w=Ax$, $M=A-ww^T/\\Delta$. $\\ker$ is the null space of the matrix acting on $\\mathbb R^n$, $\\operatorname{rank}$ the usual matrix rank.",
+          "hypotheses": "$A$ real symmetric (possibly singular); $\\Delta=x^TAx\\ne0$.",
+          "reviewer": "site-review-_elnYv4VKLzOErYF453Eh0tcK5oIsm1zCcibG0tTWx4",
+          "scope": "Original curated target direct-5b29b5d7896ca6c2d4ca64df / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For a real symmetric matrix $B$ let $\\operatorname{In}(B)=(n_+(B),n_-(B),n_0(B))$ count its positive, negative and zero eigenvalues with multiplicity. Let $A\\in\\mathbb R^{n\\times n}$ be symmetric (possibly singular) and $x\\in\\mathbb R^n$ with $\\Delta=x^TAx\\ne0$. Put $w=Ax$ and $M=A-ww^T/\\Delta$. If $\\Delta>0$ then $\\operatorname{In}(M)=(n_+(A)-1,n_-(A),n_0(A)+1)$; if $\\Delta<0$ then $\\operatorname{In}(M)=(n_+(A),n_-(A)-1,n_0(A)+1)$. Moreover $\\ker M=\\ker A\\oplus\\operatorname{span}\\{x\\}$ (the sum is direct) and $\\operatorname{rank}M=\\operatorname{rank}A-1$."
+        },
+        "dependencies": "Sylvester's law of inertia (congruence invariance of inertia, including degenerate forms); direct-sum additivity of inertia; rank-nullity.",
+        "domains": "$n\\in\\mathbb N$; $A\\in\\mathbb R^{n\\times n}$; $x\\in\\mathbb R^n$.",
+        "evidence": {
+          "audit_sha256": "b86f5757b6abec8644a6234c54b53c9d82d491fdcf8b2a9f15b331977bffb957",
+          "owner_pull_request": 1,
+          "proposal_sha256": "df2515bb6a5f5bd29097a23291c31dfcf86cc4f4b66440944614dbd7be806702"
+        },
+        "nonvacuity": "Source example: $D=\\operatorname{diag}(-2,0,3)$, $x=(1,0,0)^T$ gives $\\Delta=-2$ and $M=\\operatorname{diag}(0,0,3)$.",
+        "preparer": "site-publication-8040c3ae531a32e91b33bd98439b2585b30d79f0",
+        "reviewer": "site-review-_elnYv4VKLzOErYF453Eh0tcK5oIsm1zCcibG0tTWx4",
+        "source_sha256": "f624edf07c8c2f638d364abe412a40e886dd610330688ba41a2152b71d7dac56",
+        "target_digest": "cfad97c75c55648924275b7539b95e8181c8474abf27d23d8913817c6adeb86d"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "8040c3ae531a32e91b33bd98439b2585b30d79f0",
         "sha256": "f624edf07c8c2f638d364abe412a40e886dd610330688ba41a2152b71d7dac56"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cfad97c75c55648924275b7539b95e8181c8474abf27d23d8913817c6adeb86d"
     }
   }
